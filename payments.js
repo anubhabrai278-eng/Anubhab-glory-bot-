@@ -51,7 +51,7 @@ function mount(app) {
       const base = { name: p.name || '', email: p.email, picture: p.picture || '', last_login: Date.now() };
       if (snap.exists()) await ref.update(base); else await ref.set({ ...base, credits: 0, created: Date.now() });
       s.cookie('sid', jwt.sign({ sub: p.uid }, process.env.JWT_SECRET, { expiresIn: '30d' }),
-        { httpOnly: true, secure: true, sameSite: 'lax', maxAge: 30 * 864e5 });
+        { httpOnly: true, secure: true, sameSite: 'none', maxAge: 30 * 864e5 });
       s.json({ ok: true });
     } catch { fail(s, 'Google sign-in failed. Try again.', 401); }
   });

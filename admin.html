@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* ANUBHAB TEAM BOT: server connection. Works from Render itself (same origin) or from any other host. */
+(function(){
+  var SERVER="https://anubhab-glory-bot.onrender.com";
+  var remote=location.origin!==SERVER;
+  window.API_BASE=remote?SERVER:"";
+  if(!remote) return;
+  var _f=window.fetch;
+  window.fetch=function(u,o){
+    if(typeof u==="string"&&u.charAt(0)==="/"){u=SERVER+u;o=Object.assign({credentials:"include"},o||{});}
+    return _f.call(this,u,o);
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANUBHAB TEAM BOT — Admin &amp; Owner Panel</title>
@@ -250,7 +265,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div id="login-screen">
     <div class="login-screen-inner"><div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
+            <div class="lg-ic"><img src="https://anubhab-glory-bot.onrender.com/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
             <div><div class="lg-title">ADMIN / OWNER</div><div class="lg-sub">ANUBHAB TEAM BOT • Master Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
@@ -269,7 +284,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
+            <div class="tb-ic"><img src="https://anubhab-glory-bot.onrender.com/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
             <div>
                 <div class="tb-name">ANUBHAB TEAM BOT<span class="role-badge" id="adm-role-badge">ADMIN</span></div>
                 <div class="tb-sub">ANUBHAB TEAM BOT • Master Control</div>
@@ -1025,7 +1040,7 @@ async function loadPay(){
       <img src="${e(p.picture)}" alt="" width="36" height="36" style="border-radius:50%;flex:none" referrerpolicy="no-referrer">
       <div style="flex:1;min-width:180px"><b>${e(p.name)}</b><div class="row-meta">${e(p.email)}</div>
       <div class="row-meta">Sender ${e(p.sender)} ${e(p.phone)}</div><div class="row-meta">Txn ${e(p.txn)} · Rs ${p.amount} · ${new Date(p.created).toLocaleString()}</div></div>
-      <a href="/api/admin/pay/${p.id}/shot" target="_blank" rel="noopener"><img src="/api/admin/pay/${p.id}/shot" alt="Payment screenshot" width="64" height="96" style="object-fit:cover;border-radius:8px"></a>
+      <a href="${API_BASE}/api/admin/pay/${p.id}/shot" target="_blank" rel="noopener"><img src="${API_BASE}/api/admin/pay/${p.id}/shot" alt="Payment screenshot" width="64" height="96" style="object-fit:cover;border-radius:8px"></a>
       <div style="display:flex;gap:6px;width:100%"><button class="btn btn-emerald" onclick="payAct('${p.id}','approve')">Approve +${p.credits}</button><button class="btn btn-danger" onclick="payAct('${p.id}','reject')">Reject</button></div></div>`).join(""):'<div class="empty">No payments waiting.</div>';
   }catch{msg.textContent="Can't reach the server."}
 }

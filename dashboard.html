@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* ANUBHAB TEAM BOT: server connection. Works from Render itself (same origin) or from any other host. */
+(function(){
+  var SERVER="https://anubhab-glory-bot.onrender.com";
+  var remote=location.origin!==SERVER;
+  window.API_BASE=remote?SERVER:"";
+  if(!remote) return;
+  var _f=window.fetch;
+  window.fetch=function(u,o){
+    if(typeof u==="string"&&u.charAt(0)==="/"){u=SERVER+u;o=Object.assign({credentials:"include"},o||{});}
+    return _f.call(this,u,o);
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ANUBHAB TEAM BOT — Panel</title>
@@ -530,7 +545,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 
 <div class="topbar">
     <div class="tb-left">
-        <div class="tb-logo"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
+        <div class="tb-logo"><img src="https://anubhab-glory-bot.onrender.com/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
         <div class="tb-brand">ANUBHAB TEAM BOT</div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
@@ -1206,7 +1221,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
         <div class="clan-hero">
             <div class="ch-pill"><i class="fa-solid fa-star"></i>${activeMatchesSum > 0 ? `${activeMatchesSum} LIVE MATCHES` : `${clanTeams.length} SQUAD${clanTeams.length > 1 ? "S" : ""}`}</div>
             <div class="ch-top"><div class="ch-left">
-                <div class="ch-avatar"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"><span class="lv">LV.${lv}</span></div>
+                <div class="ch-avatar"><img src="https://anubhab-glory-bot.onrender.com/assets/logo.png" alt="ANUBHAB TEAM BOT"><span class="lv">LV.${lv}</span></div>
                 <div style="min-width:0">
                     <div class="ch-title">${esc(clanName)}</div>
                     ${slogan ? `<div class="ch-slogan">"${esc(slogan)}"</div>` : ""}
@@ -1914,7 +1929,7 @@ loadMe().then(()=>{ loadBots(); checkNotices(); });
   <button class="pay-x" onclick="closePay()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
   <div class="pay-price"><b>Rs 150</b><span>gets you 20 credits, enough for 20 bots</span></div>
   <div class="pay-step"><i>1</i><div><h4>Pay Rs 150 on eSewa</h4>
-   <img class="pay-qr" src="/assets/esewa-qr.jpg" alt="eSewa QR code for Anubhab Rai">
+   <img class="pay-qr" src="https://anubhab-glory-bot.onrender.com/assets/esewa-qr.jpg" alt="eSewa QR code for Anubhab Rai">
    <div class="pay-hint">Scan with eSewa, or send to this number:</div>
    <div class="pay-num"><span>9743936980<small>Anubhab Rai</small></span><button type="button" class="pay-copy" onclick="copyPayNum(this)">Copy</button></div></div></div>
   <div class="pay-step"><i>2</i><div><h4>Enter your payment details</h4>

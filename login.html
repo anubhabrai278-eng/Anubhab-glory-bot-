@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* ANUBHAB TEAM BOT: server connection. Works from Render itself (same origin) or from any other host. */
+(function(){
+  var SERVER="https://anubhab-glory-bot.onrender.com";
+  var remote=location.origin!==SERVER;
+  window.API_BASE=remote?SERVER:"";
+  if(!remote) return;
+  var _f=window.fetch;
+  window.fetch=function(u,o){
+    if(typeof u==="string"&&u.charAt(0)==="/"){u=SERVER+u;o=Object.assign({credentials:"include"},o||{});}
+    return _f.call(this,u,o);
+  };
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANUBHAB TEAM BOT — Sign In</title>
@@ -199,7 +214,7 @@ html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <body>
 <div class="card">
     <div class="logo-row">
-        <div class="logo-box"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
+        <div class="logo-box"><img src="https://anubhab-glory-bot.onrender.com/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
         <div>
             <div class="brand-name">ANUBHAB TEAM BOT</div>
             <div class="brand-sub">Bot Control Panel</div>
