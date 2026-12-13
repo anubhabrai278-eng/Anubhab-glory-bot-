@@ -1,16 +1,20 @@
 // Google login + eSewa payments (admin approves, 20 credits added).
-// ENV: GOOGLE_CLIENT_ID, ADMIN_EMAILS (comma list), JWT_SECRET, FIREBASE_DB_URL,
+// ENV: ADMIN_EMAILS (comma list), JWT_SECRET, FIREBASE_DB_URL,
 //      FIREBASE_SERVICE_ACCOUNT (service-account JSON as one line), TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (optional alerts)
 const express = require('express'), crypto = require('crypto'), path = require('path');
 const fbAdmin = require('firebase-admin'), jwt = require('jsonwebtoken'), cookieParser = require('cookie-parser');
-const { OAuth2Client } = require('google-auth-library');
 
 const PRICE = 150, CREDITS = 20;
 const ADMINS = (process.env.ADMIN_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
-if (!fbAdmin.apps.length) fbAdmin.initializeApp({
-  credential: fbAdmin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)),
-  databaseURL: process.env.FIREBASE_DB_URL });
-const db = fbAdmin.database(), gClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+let db = null;
+try {
+  const missing = ['FIREBASE_SERVICE_ACCOUNT', 'FIREBASE_DB_URL', 'JWT_SECRET'].filter(k => !process.env[k]);
+  if (missing.length) throw new Error('missing env vars: ' + missing.join(', '));
+  if (!fbAdmin.apps.length) fbAdmin.initializeApp({
+    credential: fbAdmin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)),
+    databaseURL: process.env.FIREBASE_DB_URL });
+  db = fbAdmin.database();
+} catch (e) { console.error('[payments] DISABLED -', e.message); }
 
 // ONE place to connect your existing credit storage:
 async function grantCredits(uid, n) { await db.ref(`users/${uid}/credits`).transaction(c => (c || 0) + n); }
@@ -32,20 +36,21 @@ async function auth(q, s, next) {
 const adminOnly = (q, s, next) => isAdm(q.user) ? next() : fail(s, 'Admin only', 403);
 
 function mount(app) {
+  if (!db) { app.use(['/api/pay', '/api/admin/pay', '/api/auth/google'], (q, s) => fail(s, 'Payments are not set up on the server yet.', 503)); return; }
   const r = express.Router(), json = express.json({ limit: '20kb' }), big = express.json({ limit: '700kb' });
   r.use(cookieParser());
 
   r.get('/assets/esewa-qr.jpg', (q, s) => s.sendFile(path.join(__dirname, 'esewa-qr.jpg')));
-  r.get('/api/pay/config', (q, s) => s.json({ ok: true, price: PRICE, credits: CREDITS, googleClientId: process.env.GOOGLE_CLIENT_ID }));
+  r.get('/api/pay/config', (q, s) => s.json({ ok: true, price: PRICE, credits: CREDITS }));
 
   r.post('/api/auth/google', json, async (q, s) => {
     try {
-      const p = (await gClient.verifyIdToken({ idToken: q.body.credential, audience: process.env.GOOGLE_CLIENT_ID })).getPayload();
-      if (!p.email_verified) throw 0;
-      const ref = db.ref(`users/${p.sub}`), snap = await ref.get();
+      const p = await fbAdmin.auth().verifyIdToken(String(q.body.credential || ''));   // Firebase Google sign-in token
+      if (!p.email) throw 0;
+      const ref = db.ref(`users/${p.uid}`), snap = await ref.get();
       const base = { name: p.name || '', email: p.email, picture: p.picture || '', last_login: Date.now() };
       if (snap.exists()) await ref.update(base); else await ref.set({ ...base, credits: 0, created: Date.now() });
-      s.cookie('sid', jwt.sign({ sub: p.sub }, process.env.JWT_SECRET, { expiresIn: '30d' }),
+      s.cookie('sid', jwt.sign({ sub: p.uid }, process.env.JWT_SECRET, { expiresIn: '30d' }),
         { httpOnly: true, secure: true, sameSite: 'lax', maxAge: 30 * 864e5 });
       s.json({ ok: true });
     } catch { fail(s, 'Google sign-in failed. Try again.', 401); }

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANUBHAB TEAM BOT — Sign In</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+html,body{min-height:100%;background:#06070c;color:#eeeeee}
+body{
+    background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(255,184,77,.10), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 80% 100%, rgba(124,255,74,.06), transparent 55%),
+        #030306;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.card{
+    width:100%;max-width:400px;padding:36px 30px;border-radius:18px;
+    background:linear-gradient(180deg,#0c0d18,#06070d);
+    border:1px solid #121526;
+    box-shadow:0 30px 80px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.02);
+}
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.logo-box{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,#ffb84d,#ff8c00);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;color:#000000;box-shadow:0 0 30px rgba(255,184,77,.4);
+}
+.brand-name{font-family:Orbitron,sans-serif;font-size:20px;font-weight:900;letter-spacing:2px;color:#ffffff}
+.brand-sub{color:#565f76;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:3px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:12px;background:#06070c;border:1px solid #0f1120;margin-bottom:20px}
+.tab{flex:1;padding:11px;border:0;background:transparent;color:#565f76;font-size:12px;font-weight:800;letter-spacing:1.5px;border-radius:9px;cursor:pointer;text-transform:uppercase;transition:.2s}
+.tab.active{color:#000000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 4px 20px rgba(255,184,77,.3)}
+.field{position:relative;margin-bottom:12px}
+.field i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#282d53;font-size:14px}
+.field input{width:100%;padding:14px 16px 14px 42px;border-radius:11px;border:1px solid #121526;background:#090a12;color:#ffffff;font-size:14px;outline:none;transition:.2s}
+.field input:focus{border-color:#ffb84d;box-shadow:0 0 0 3px rgba(255,184,77,.1)}
+.btn{width:100%;margin-top:6px;padding:15px;border:0;border-radius:11px;cursor:pointer;font-size:13px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:#000000;background:linear-gradient(90deg,#ffb84d,#ff8c00);box-shadow:0 10px 30px rgba(255,184,77,.25);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,184,77,.4)}
+.err{min-height:16px;text-align:center;margin-top:10px;color:#ff4d4d;font-size:12px;font-weight:700}
+.foot{margin-top:22px;padding-top:16px;border-top:1px solid #0f1120;text-align:center;color:#282d53;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+#confirm-field{display:none}
+/* Smoky black and warm bone sign-in */
+:root{--smoke:#080a14;--olive:#434a5c;--bone:#6aeafb;--floral:#fffbf4}
+html,body{background:radial-gradient(ellipse at 12% 8%,rgba(67,74,92,.5),transparent 43%),radial-gradient(ellipse at 92% 92%,rgba(97,108,133,.18),transparent 38%),linear-gradient(145deg,#080a14,#131628 55%,#0b0d1a);color:var(--floral)}
+.card{max-width:430px;padding:38px 34px;border-radius:24px;background:linear-gradient(145deg,rgba(67,74,92,.58),rgba(12,14,27,.9));border:1px solid rgba(106,234,251,.22);box-shadow:0 32px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(22px);animation:loginIn .6s cubic-bezier(.2,.8,.2,1) both}
+.logo-box{background:linear-gradient(135deg,#8791a8,#6aeafb);color:#0b0d1a;box-shadow:0 10px 30px rgba(135,145,168,.24)}.brand-name{color:#fffbf4}.brand-sub{color:#adb4c4}
+.tabs{background:rgba(8,10,20,.52);border-color:rgba(106,234,251,.17)}.tab{color:#a4abbd}.tab.active{color:#0b0d1a;background:linear-gradient(110deg,#8791a8,#6aeafb);box-shadow:0 5px 18px rgba(135,145,168,.2)}
+.field i{color:#919ab0}.field input{background:rgba(8,10,20,.62);border-color:rgba(106,234,251,.2);color:#fffbf4}.field input::placeholder{color:#75809b}.field input:focus{border-color:#8791a8;box-shadow:0 0 0 3px rgba(135,145,168,.13)}
+.btn{color:#0b0d1a;background:linear-gradient(110deg,#8791a8,#6aeafb);box-shadow:0 10px 28px rgba(135,145,168,.19)}.btn:hover{box-shadow:0 14px 36px rgba(135,145,168,.28)}.foot{border-color:rgba(106,234,251,.16);color:#919aaf}
+@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:480px){.card{padding:30px 23px;border-radius:21px}}
+/* Shared espresso / olive / emerald / violet palette */
+:root{--olive:#10def9;--gold:#4ae6fa;--gold-light:#b374fb;--emerald:#54dda0;--violet:#a887ff;--espresso:#060813}
+html,body{background:radial-gradient(ellipse at 13% 5%,rgba(16,222,249,.2),transparent 42%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),linear-gradient(145deg,#050611,#080b1e 55%,#050611);color:#e3e7ec}
+.card{background:linear-gradient(145deg,rgba(13,18,51,.84),rgba(6,8,21,.95));border-color:rgba(179,116,251,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07);backdrop-filter:blur(24px)}.logo-box{background:linear-gradient(140deg,#121948,#10def9 62%,#4ae6fa);color:#fff4d0;box-shadow:0 10px 30px rgba(22,223,249,.2)}.brand-name{color:#e3e7ec}.brand-sub{color:#4be6fa}
+.tabs{background:rgba(3,5,13,.58);border-color:rgba(179,116,251,.15)}.tab{color:#828ca4}.tab.active{color:#080c21;background:linear-gradient(110deg,#10def9,#a458fb);box-shadow:0 5px 18px rgba(16,222,249,.2)}.field i{color:#4be6fa}.field input{background:rgba(3,5,13,.72);border-color:rgba(179,116,251,.16);color:#e3e7ec}.field input:focus{border-color:#4ae6fa;box-shadow:0 0 0 3px rgba(74,230,250,.12)}.btn{background:linear-gradient(110deg,#10def9,#10def9 56%,#a458fb);color:#080c21;box-shadow:0 10px 28px rgba(16,222,249,.18)}.btn:hover{box-shadow:0 14px 36px rgba(16,222,249,.28)}.foot{border-color:rgba(179,116,251,.14);color:#828ca4}.err{color:#e4a293}
+.logo-box{overflow:hidden;background:#040409}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#040409}
+:root{--legacy-cyan:#4bd8d0;--legacy-blue:#71aaff;--accent-violet:#a887ff}
+html,body{background:radial-gradient(ellipse at 84% 13%,rgba(61,134,219,.12),transparent 32%),radial-gradient(ellipse at 9% 86%,rgba(52,192,181,.08),transparent 30%),radial-gradient(ellipse at 87% 90%,rgba(109,70,184,.11),transparent 36%),radial-gradient(ellipse at 13% 5%,rgba(16,222,249,.2),transparent 42%),linear-gradient(145deg,#050611,#080b1e 55%,#050611)}
+.card{border-color:rgba(179,116,251,.18);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,248,221,.07),0 0 36px rgba(75,216,208,.035)}.logo-box{overflow:hidden;background:#040409}.logo-box img{display:block;width:100%;height:100%;object-fit:contain;padding:1px;background:#040409}
+.tab.active{background:linear-gradient(105deg,#10def9,#10def9 38%,#4ae6fa 64%,#4dbaa9 100%)}.btn{background:linear-gradient(105deg,#10def9 0%,#10def9 32%,#4ae6fa 58%,#4dbaa9 82%,#71aaff 100%);box-shadow:0 10px 28px rgba(16,222,249,.18),0 0 24px rgba(75,216,208,.07)}.field input:focus{border-color:#4bd8d0;box-shadow:0 0 0 3px rgba(75,216,208,.12)}.logo-box{box-shadow:0 10px 30px rgba(22,223,249,.2),0 0 22px rgba(168,135,255,.09)}.foot{border-color:rgba(75,216,208,.14)}
+:root{--bg:#080a14;--panel:#131628;--olive:#434a5c;--bone:#6aeafb;--floral:#fffbf4;--line:rgba(106,234,251,.2)}
+html,body{background:radial-gradient(ellipse at 14% 6%,rgba(67,74,92,.34),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(106,234,251,.08),transparent 34%),linear-gradient(145deg,#080a14,#0e101f 56%,#080a14);color:#fffbf4}
+.card{background:linear-gradient(145deg,rgba(67,74,92,.38),rgba(13,15,29,.96));border-color:rgba(106,234,251,.2);box-shadow:0 32px 90px rgba(0,0,0,.52),inset 0 1px rgba(255,251,244,.06)}.logo-box{background:#080a14;box-shadow:0 10px 30px rgba(106,234,251,.13)}.logo-box img{object-fit:contain;object-position:center center;padding:0;transform:none}.brand-name{color:#fffbf4}.brand-sub,.foot{color:#b1b7c6}.tabs{background:rgba(8,10,20,.65);border-color:rgba(106,234,251,.18)}.tab{color:#969fb3}.tab.active{color:#080a14;background:linear-gradient(135deg,#6aeafb,#fffbf4);box-shadow:0 5px 18px rgba(106,234,251,.17)}.field i{color:#b1b7c6}.field input{background:rgba(8,10,20,.82);border-color:rgba(106,234,251,.2);color:#fffbf4}.field input:focus{border-color:#6aeafb;box-shadow:0 0 0 3px rgba(106,234,251,.12)}.btn{background:linear-gradient(135deg,#6aeafb,#fffbf4);color:#080a14;box-shadow:0 10px 28px rgba(106,234,251,.18)}.btn:hover{box-shadow:0 14px 36px rgba(106,234,251,.25)}.foot{border-color:rgba(106,234,251,.16)}
+/* Unified smoky glass button finish */
+button, input[type="button"], input[type="submit"] {
+  background: linear-gradient(135deg, rgba(106,234,251,.13), rgba(67,74,92,.34)) !important;
+  color: #fffbf4;
+  border: 1px solid rgba(255,251,244,.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.12), 0 8px 22px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+button:hover:not(:disabled), input[type="button"]:hover, input[type="submit"]:hover {
+  background: linear-gradient(135deg, rgba(255,251,244,.2), rgba(106,234,251,.16)) !important;
+  border-color: rgba(255,251,244,.43) !important;
+  box-shadow: inset 0 1px 0 rgba(255,251,244,.2), 0 10px 28px rgba(106,234,251,.12);
+  transform: translateY(-1px);
+}
+button:active:not(:disabled), input[type="button"]:active, input[type="submit"]:active { transform: translateY(0) scale(.98); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.btn-gold, .lg-btn, .launch-btn, .btn-restart, .notice-btn, .btn.primary {
+  background: linear-gradient(135deg, rgba(255,251,244,.9), rgba(106,234,251,.72)) !important;
+  color: #0b0d1a !important;
+  border-color: rgba(255,251,244,.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.72), 0 9px 26px rgba(106,234,251,.17);
+}
+.btn-violet, .btn-stop, .btn-squad, .nav-btn, .tab, .copy, .copy-small, .password-toggle, .btn-act, .btn-details, .btn-delete, .btn-danger, .btn.danger {
+  background: linear-gradient(135deg, rgba(67,74,92,.46), rgba(8,10,20,.62)) !important;
+  color: #fffbf4;
+}
+.btn-delete, .btn-danger, .btn.danger { border-color: rgba(187,129,116,.38) !important; color: #e8b2a5; }
+/* Clear, high-contrast login controls */
+.tabs{gap:8px;padding:5px;background:rgba(6,7,13,.9);border:1px solid rgba(106,234,251,.3);box-shadow:inset 0 1px 5px rgba(0,0,0,.5)}
+.tabs .tab{min-height:42px;border-radius:9px!important;background:rgba(67,74,92,.24)!important;border:1px solid rgba(106,234,251,.32)!important;color:#d7dde5!important;box-shadow:none!important;letter-spacing:1.2px;font-size:11px}
+.tabs .tab:hover{background:rgba(106,234,251,.14)!important;border-color:rgba(255,251,244,.55)!important;color:#fffbf4!important;transform:translateY(-1px)}
+.tabs .tab.active{background:linear-gradient(135deg,#fffbf4,#6aeafb)!important;border-color:#fffbf4!important;color:#0b0d1a!important;box-shadow:0 4px 16px rgba(106,234,251,.24),inset 0 1px rgba(255,255,255,.8)!important}
+form .btn#submit-btn{min-height:50px;margin-top:12px;border:1px solid rgba(255,251,244,.86)!important;border-radius:12px;background:linear-gradient(135deg,#fffbf4 0%,#6aeafb 58%,#67eafb 100%)!important;color:#0b0d1a!important;font-size:13px;font-weight:900;letter-spacing:1.5px;box-shadow:0 10px 26px rgba(106,234,251,.2),inset 0 1px rgba(255,255,255,.9)!important}
+form .btn#submit-btn:hover{background:linear-gradient(135deg,#ffffff 0%,#d4dae2 58%,#6aeafb 100%)!important;box-shadow:0 13px 32px rgba(106,234,251,.3),inset 0 1px rgba(255,255,255,.95)!important;transform:translateY(-2px)}
+form .btn#submit-btn i{margin-right:7px}
+/* Brighter, lively smoky-olive login theme */
+body{background:radial-gradient(ellipse at 18% 10%,rgba(125,135,160,.34),transparent 42%),radial-gradient(ellipse at 84% 82%,rgba(106,234,251,.16),transparent 35%),radial-gradient(ellipse at 68% 8%,rgba(170,177,194,.12),transparent 28%),linear-gradient(145deg,#0b0d1a,#16192e 52%,#0b0d1a);background-size:150% 150%;animation:loginGlow 18s ease-in-out infinite alternate}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(106,234,251,.08),transparent 55%);animation:loginHalo 8s ease-in-out infinite alternate}
+.card{background:linear-gradient(145deg,rgba(67,74,92,.67),rgba(17,19,36,.94));border-color:rgba(255,251,244,.3);box-shadow:0 32px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,251,244,.13),0 0 42px rgba(106,234,251,.07)}
+.logo-box{border:1px solid rgba(255,251,244,.42);box-shadow:0 0 25px rgba(106,234,251,.2)}
+.field input{background:rgba(8,10,20,.74);border-color:rgba(106,234,251,.32)}.field input:focus{border-color:#fffbf4;box-shadow:0 0 0 3px rgba(106,234,251,.2),0 0 18px rgba(106,234,251,.1)}
+.foot{color:#6aeafb;border-color:rgba(255,251,244,.2)}
+@keyframes loginGlow{from{background-position:0% 0%}to{background-position:100% 100%}}@keyframes loginHalo{from{opacity:.45;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+/* Smoky-black card surfaces */
+.card{background:linear-gradient(145deg,#131628 0%,#0b0d1a 54%,#080a14 100%)!important;border-color:rgba(106,234,251,.3);box-shadow:0 32px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,251,244,.11),0 0 34px rgba(106,234,251,.045)}
+/* Mobile login layout */
+@media(max-width:600px){
+  body{min-height:100svh;padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+  .card{width:min(100%,430px);padding:clamp(24px,7vw,32px) clamp(18px,6vw,26px);border-radius:22px}
+  .logo-row{gap:11px;margin-bottom:22px}.logo-box{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+  .brand-name{font-size:clamp(16px,4.5vw,19px);letter-spacing:1.2px}.brand-sub{font-size:9px;letter-spacing:1.4px}
+  .tabs{gap:7px;margin-bottom:18px}.tabs .tab{min-height:46px;padding:10px 8px;font-size:11px}
+  .field{margin-bottom:11px}.field input{min-height:48px;font-size:16px}
+  form .btn#submit-btn{min-height:52px;margin-top:10px}
+  .foot{margin-top:19px;padding-top:14px;font-size:9px;letter-spacing:1.15px}
+}
+
+/* === EMBLEM FIX: full photo frame-er moddhe (no crop) === */
+img[src*="logo.png"], img[src*="guild-emblem"]{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+  background:#06070e!important;
+}
+.tb-logo,.logo,.logo-box,.tb-ic,.lg-ic,.gc-avatar,.ch-avatar,.gi-av{overflow:hidden!important}
+
+/* === EMBLEM SIZE LOCK === */
+.tb-logo,.logo,.logo-box,.tb-ic,.lg-ic,.gc-avatar,.ch-avatar,.gi-av{
+  flex:0 0 auto!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  min-width:var(--em-size,0)!important;
+}
+.tb-logo{--em-size:36px}.logo{--em-size:46px}.logo-box{--em-size:52px}
+.tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
+.ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
+@media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* ===== POLISH LAYER (final pass) ===== */
+:root{color-scheme:dark;--ease:cubic-bezier(.2,.8,.2,1)}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(106,234,251,.28);color:#fffbf4}
+:focus-visible{outline:2px solid #6aeafb;outline-offset:2px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+button,.btn,a{touch-action:manipulation}
+.stat .value,.gi-glory-val,.gi-num .v,.ckpi .v,.val,.num,.tx-amt,.ch-big-glory{font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:rgba(106,234,251,.26) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(106,234,251,.22);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:rgba(106,234,251,.4)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.toast{animation:toastIn .28s var(--ease)}
+.overlay.show .dialog,.overlay.open .dialog,.modal-bg.show .modal,.notice-modal-bg.show .notice-modal{animation:dlgIn .22s var(--ease)}
+.btn:active:not(:disabled),.nav-btn:active,.launch-btn:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.field .pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:0;display:grid;place-items:center;border:0!important;border-radius:9px;background:transparent!important;box-shadow:none!important;color:#b1b7c6;cursor:pointer;backdrop-filter:none;-webkit-backdrop-filter:none}
+.field .pw-toggle:hover:not(:disabled){background:rgba(106,234,251,.12)!important;color:#fffbf4;transform:translateY(-50%)!important;box-shadow:none!important}
+.field .pw-toggle i{position:static;transform:none;color:inherit;font-size:14px}
+.field input[type=password],.field input.pw{padding-right:48px}
+.err:empty{display:none}.err{line-height:1.4;padding:0 4px}
+#submit-btn:disabled{opacity:.7}
+
+/* ===== GAMING THEME ===== */
+:root{--neon:#19e3ff;--neon2:#a45cff;--neon3:#ff3d9a}
+html::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(25,227,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(25,227,255,.045) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000000 0,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000000 0,transparent 70%)}
+.brand-name,.tb-brand,.tb-name,.brand h1{font-family:Orbitron,Inter,sans-serif!important;font-weight:900!important;text-transform:uppercase;white-space:nowrap;background:linear-gradient(90deg,#19e3ff 0%,#a45cff 62%,#ff3d9a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;filter:drop-shadow(0 0 9px rgba(25,227,255,.38))}
+.brand-name{font-size:clamp(15px,4.6vw,19px)!important;letter-spacing:1.5px!important}
+.brand h1{font-size:clamp(15px,4.4vw,19px)!important;letter-spacing:1.5px!important}
+.tb-brand,.tb-name{font-size:12px!important;letter-spacing:1.2px!important}
+.brand h1 span,.tb-brand span{color:inherit!important;-webkit-text-fill-color:transparent}
+.stat,.panel,.card,.guild-card,.modal,.dialog,.pay-box,.clan-hero,.glory-chart-card{border-color:rgba(25,227,255,.2)}
+.stat .value,.gi-glory-val,.ch-big-glory{text-shadow:0 0 16px currentColor}
+.btn.primary,.launch-btn:not(:disabled):not(.insufficient):not(.cooldown),.btn-gold,.pay-go,form .btn#submit-btn{box-shadow:0 0 24px rgba(25,227,255,.3)!important}
+.ftab.active,.tab.active,.nav-btn.active{box-shadow:0 0 16px rgba(25,227,255,.25)}
+.live-pill i,.tb-pill .dot{box-shadow:0 0 10px currentColor}
+
+.g-login{width:100%;min-height:50px;margin-top:14px;border-radius:12px;border:1px solid rgba(25,227,255,.55)!important;background:rgba(25,227,255,.08)!important;color:#e8fbff!important;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 0 20px rgba(25,227,255,.18)!important}
+.g-login:disabled{opacity:.6}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="logo-row">
+        <div class="logo-box"><img src="/assets/logo.png" alt="ANUBHAB TEAM BOT"></div>
+        <div>
+            <div class="brand-name">ANUBHAB TEAM BOT</div>
+            <div class="brand-sub">Bot Control Panel</div>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('login',this)">Login</button>
+        <button class="tab" onclick="switchTab('register',this)">Sign Up</button>
+    </div>
+
+    <form onsubmit="submitForm(event)">
+        <div class="field"><i class="fa-solid fa-user"></i>
+            <input id="username" type="text" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field"><i class="fa-solid fa-lock"></i>
+            <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" aria-label="Show password" onclick="togglePw(this)"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+            <input id="confirm" type="password" placeholder="Confirm password" autocomplete="new-password">
+        </div>
+        <div id="err" class="err" role="alert" aria-live="polite"></div>
+        <button class="btn" type="submit" id="submit-btn">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+    </form>
+    <button type="button" id="g-login" class="g-login"><i class="fa-brands fa-google"></i> Continue with Google</button>
+
+    <div class="foot">ANUBHAB TEAM BOT  SYSTEM</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+    mode = m;
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("submit-btn").innerHTML = m === "login"
+        ? '<i class="fa-solid fa-right-to-bracket"></i> Sign In'
+        : '<i class="fa-solid fa-user-plus"></i> Create Account';
+    document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+    document.getElementById("err").innerText = "";
+    document.getElementById("confirm").value = "";
+    document.getElementById("password").autocomplete = m === "login" ? "current-password" : "new-password";
+}
+
+function togglePw(b){
+    const i = document.getElementById("password"), show = i.type === "password";
+    i.type = show ? "text" : "password";
+    b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    b.firstElementChild.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+}
+
+async function submitForm(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const err = document.getElementById("err");
+    err.innerText = "";
+
+    if(mode === "register"){
+        const confirm = document.getElementById("confirm").value;
+        if(password !== confirm){
+            err.innerText = "Passwords don't match.";
+            return;
+        }
+    }
+
+    const btn = document.getElementById("submit-btn"), idle = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Please wait…';
+    try{
+        const r = await fetch("/api/auth/" + mode, {
+            method:"POST", headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({username, password})
+        });
+        const d = await r.json();
+        if(d.ok){
+            if(mode === "register"){
+                const r2 = await fetch("/api/auth/login", {
+                    method:"POST", headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify({username, password})
+                });
+                const d2 = await r2.json();
+                if(d2.ok){ location.href = "/dashboard"; return; }
+            } else {
+                location.href = "/dashboard"; return;
+            }
+        }
+        err.innerText = d.error || (mode === "login" ? "Sign in failed. Check your username and password." : "Could not create the account. Try again.");
+    }catch(ex){ err.innerText = "Can't reach the server. Check your connection and try again."; }
+    finally{ btn.disabled = false; btn.innerHTML = idle; }
+}
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+const auth = getAuth(initializeApp({
+  apiKey: "AIzaSyBB_Ixpsw3aTDiA6QyU7_7ra26XdLpyn14", authDomain: "anubhab-team.firebaseapp.com", projectId: "anubhab-team",
+  storageBucket: "anubhab-team.firebasestorage.app", messagingSenderId: "869761750513", appId: "1:869761750513:web:b5244e513d4e2dc4bee050"
+}));
+const btn = document.getElementById("g-login"), err = document.getElementById("err");
+btn.onclick = async () => {
+  err.innerText = ""; btn.disabled = true;
+  try {
+    const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+    const d = await (await fetch("/api/auth/google", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ credential: await cred.user.getIdToken() }) })).json();
+    await signOut(auth);
+    if (d.ok) { location.href = "/dashboard"; return; }
+    err.innerText = d.error || "Google sign-in failed. Try again.";
+  } catch (e) {
+    err.innerText = e.code === "auth/popup-closed-by-user" ? "Sign-in was cancelled." : "Google sign-in failed. Try again.";
+  }
+  btn.disabled = false;
+};
+</script>
+</body>
+</html>
