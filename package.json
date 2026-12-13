@@ -1,18 +1,14 @@
 {
-  "name": "team-glory-server",
+  "name": "anubhab-glory-bot",
   "version": "1.0.0",
   "main": "server.js",
-  "engines": {
-    "node": "20.x"
-  },
   "scripts": {
-    "start": "node server.js",
-    "postinstall": "[ -f requirements.txt ] && (python3 -m pip install -r requirements.txt --break-system-packages || python3 -m pip install -r requirements.txt || pip install -r requirements.txt) || true"
+    "start": "node server.js"
   },
   "dependencies": {
-    "cookie-parser": "^1.4.6",
-    "express": "^4.19.2",
-    "firebase-admin": "^12.0.0",
-    "jsonwebtoken": "^9.0.2"
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

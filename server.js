@@ -1,21 +1,54 @@
-const express = require('express'), path = require('path');
+const express = require('express');
+const path = require('path');
+const { spawn, spawnSync } = require('child_process');
+
 const app = express();
-app.set('trust proxy', 1);
-process.on('unhandledRejection', e => console.error('[unhandled]', e));
-// CORS: lets the HTML pages talk to this server from another host. Add extra hosts with ALLOWED_ORIGINS (comma list).
-const ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean);
-app.use((q, s, next) => {
-  const o = q.headers.origin;
-  if (o && (ORIGINS.includes(o) || ORIGINS.includes('*'))) {
-    s.set({ 'Access-Control-Allow-Origin': o, 'Access-Control-Allow-Credentials': 'true', 'Vary': 'Origin',
-      'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS' });
-    if (q.method === 'OPTIONS') return s.sendStatus(204);
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(__dirname, { index: false }));
+
+// ---------- Pages ----------
+const page = (file) => (req, res) =>
+  res.sendFile(path.join(__dirname, file));
+
+app.get('/', page('index.html'));
+app.get('/login', page('login.html'));
+app.get('/admin', page('admin.html'));
+app.get('/dashboard', page('dashboard.html'));
+
+app.get('/health', (req, res) => res.send('OK'));
+
+// ---------- Python auto install ----------
+function installPythonDeps() {
+  console.log('Python packages install gardai...');
+  const r = spawnSync(
+    'python3',
+    ['-m', 'pip', 'install', '--break-system-packages', '-r', 'requirements.txt'],
+    { stdio: 'inherit' }
+  );
+  if (r.status !== 0) {
+    console.log('Retry without --break-system-packages');
+    spawnSync('python3', ['-m', 'pip', 'install', '-r', 'requirements.txt'], {
+      stdio: 'inherit',
+    });
   }
-  next();
+}
+
+// ---------- Python bot run ----------
+function startPython() {
+  const py = spawn('python3', ['main.py'], { cwd: __dirname });
+  py.stdout.on('data', (d) => console.log('[PY]', d.toString().trim()));
+  py.stderr.on('data', (d) => console.error('[PY-ERR]', d.toString().trim()));
+  py.on('close', (code) => {
+    console.log('Python band bhayo, code:', code, '- 5s ma restart');
+    setTimeout(startPython, 5000);
+  });
+}
+
+app.listen(PORT, () => {
+  console.log('Server chalyo port', PORT);
+  installPythonDeps();
+  startPython();
 });
-app.get('/healthz', (q, s) => s.send('ok'));
-require('./payments')(app);   // mount BEFORE any other body parser
-// ...your existing routes (/api/teams, /api/user/start_guild, ...) go here...
-app.use(express.static(path.join(__dirname, 'public')));
-app.get('/dashboard', (q, s) => s.sendFile(path.join(__dirname, 'public/dashboard.html')));
-app.listen(process.env.PORT || 3000);
